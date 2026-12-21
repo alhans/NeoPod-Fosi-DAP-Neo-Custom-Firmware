@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Unlocking takes 20 wheel steps instead of 40.
+- Unlocking takes 20 wheel steps by default instead of 40. **Settings → Display & Controls → Unlock clicks** offers 5 to 40.
 
 ## v1.8.2 — 2026-11-01
 
