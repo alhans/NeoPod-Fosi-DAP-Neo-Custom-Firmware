@@ -4,7 +4,7 @@
 #include "ui/theme.h"
 #include "gfx/canvas.h"
 
-enum { WHEEL_UNLOCK_STEPS = 40, WHEEL_UNLOCK_IDLE_MS = 1500 };
+enum { WHEEL_UNLOCK_STEPS = 20, WHEEL_UNLOCK_IDLE_MS = 1500 };
 
 typedef struct WheelLock {
     bool active;

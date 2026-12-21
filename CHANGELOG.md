@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Unlocking takes 20 wheel steps instead of 40.
+
 ## v1.8.2 — 2026-11-01
 
 Firmware image: `DP3_V182.IMG`. Production package: `NeoPod-v1.8.2.zip`.

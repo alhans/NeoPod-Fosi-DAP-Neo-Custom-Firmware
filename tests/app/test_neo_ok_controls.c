@@ -110,7 +110,7 @@ static void wheel_steps(int count)
     for (int i = 0; i < count; i++) tap(KEY_WHEEL_DOWN);
 }
 
-static void wake_requires_forty_wheel_steps_and_blocks_other_controls(void)
+static void wake_requires_the_unlock_steps_and_blocks_other_controls(void)
 {
     setup();
     tap(KEY_POWER);
@@ -125,7 +125,7 @@ static void wake_requires_forty_wheel_steps_and_blocks_other_controls(void)
     CHECK_EQUAL(volume, app_player_status().volume);
     CHECK_EQUAL(PLAYER_PAUSED, app_player_status().state);
     CHECK_EQUAL(0, app_player_status().track);
-    wheel_steps(39);
+    wheel_steps(WHEEL_UNLOCK_STEPS - 1);
     CHECK(locked());
     tap(KEY_WHEEL_UP);
     CHECK(!locked());
@@ -139,14 +139,14 @@ static void inactivity_resets_visible_progress_and_requires_a_new_full_turn(void
     setup();
     tap(KEY_POWER);
     tap(KEY_POWER);
-    wheel_steps(20);
+    wheel_steps(WHEEL_UNLOCK_STEPS / 2);
     CHECK_EQUAL(DEFAULT_THEME.colors.selection_background, fake_hal_pixel(31, 240));
     advance(1500);
     CHECK(locked());
     CHECK_EQUAL(DEFAULT_THEME.colors.divider, fake_hal_pixel(31, 240));
-    wheel_steps(20);
+    wheel_steps(WHEEL_UNLOCK_STEPS / 2);
     CHECK(locked());
-    wheel_steps(20);
+    wheel_steps(WHEEL_UNLOCK_STEPS / 2);
     CHECK(!locked());
 }
 
@@ -155,7 +155,7 @@ static void power_can_sleep_a_locked_screen_and_dark_media_controls_still_work(v
     setup();
     tap(KEY_POWER);
     tap(KEY_POWER);
-    wheel_steps(10);
+    wheel_steps(WHEEL_UNLOCK_STEPS / 4);
     tap(KEY_POWER);
     CHECK(!fake_hal_display_on());
     tap(KEY_PLAY);
@@ -164,9 +164,9 @@ static void power_can_sleep_a_locked_screen_and_dark_media_controls_still_work(v
     CHECK(!fake_hal_display_on());
     tap(KEY_POWER);
     CHECK(locked());
-    wheel_steps(30);
+    wheel_steps(WHEEL_UNLOCK_STEPS - 1);
     CHECK(locked());
-    wheel_steps(10);
+    wheel_steps(1);
     CHECK(!locked());
 }
 
@@ -357,7 +357,7 @@ int main(int argc, char **argv)
         TEST_CASE(default_side_buttons_still_adjust_volume),
         TEST_CASE(now_playing_is_first_and_the_root_has_no_diagnostics),
         TEST_CASE(restart_restores_the_saved_button_colour),
-        TEST_CASE(wake_requires_forty_wheel_steps_and_blocks_other_controls),
+        TEST_CASE(wake_requires_the_unlock_steps_and_blocks_other_controls),
         TEST_CASE(inactivity_resets_visible_progress_and_requires_a_new_full_turn),
         TEST_CASE(power_can_sleep_a_locked_screen_and_dark_media_controls_still_work),
         TEST_CASE(idle_deadline_and_real_wheel_presses_control_the_progress),
@@ -368,7 +368,7 @@ int main(int argc, char **argv)
     int result = test_run_all(cases, TEST_CASE_COUNT(cases));
     if (argc == 3) {
         render_lock(argv[1], 0);
-        render_lock(argv[2], 20);
+        render_lock(argv[2], WHEEL_UNLOCK_STEPS / 2);
     }
     return result;
 }
