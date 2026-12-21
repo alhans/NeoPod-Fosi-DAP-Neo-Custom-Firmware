@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Neo covers are stored at 150 × 150 instead of 128 × 128, so the centre cover in Cover Flow is drawn without scaling. The first start after the update rebuilds the covers once.
+
 ## v1.8.2 — 2026-11-01
 
 Firmware image: `DP3_V182.IMG`. Production package: `NeoPod-v1.8.2.zip`.

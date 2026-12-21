@@ -28,7 +28,7 @@ SECTIONS
     .bss (NOLOAD) :
     {
         device_bss_start = .;
-        *(.bss .bss.*)
+        *(EXCLUDE_FILE(*cover_cache.c.obj) .bss EXCLUDE_FILE(*cover_cache.c.obj) .bss.*)
         . = ALIGN(4);
         device_bss_end = .;
     } > DATA_RAM
@@ -43,6 +43,8 @@ SECTIONS
     .high_ram (NOLOAD) :
     {
         *(.high_ram .high_ram.*)
+        /* Only read after cover_cache_open, which app_start calls again after a rescan. */
+        *cover_cache.c.obj(.bss .bss.*)
         . = ALIGN(4);
     } > HIGH_RAM
 

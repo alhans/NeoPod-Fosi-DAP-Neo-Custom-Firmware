@@ -3,6 +3,7 @@
 #include <stddef.h>
 
 #include "core/hash.h"
+#include "image/cover_grid.h"
 #include "image/cover_image.h"
 #include "library/covers.h"
 #include "library/library.h"
@@ -62,7 +63,7 @@ typedef struct CoverState {
     uint32_t key;
     char path[SCAN_PATH_CAPACITY + 2];
     CoverMatch matches[STEM_COUNT];
-    uint16_t full[COVER_FULL_PIXELS];
+    uint16_t *full;
     uint16_t half[COVER_HALF_PIXELS];
     uint16_t folders[MAX_FOLDERS];
     uint32_t folder_count;
@@ -153,6 +154,11 @@ static CoverState *prepare(const CoverJob *job, uint32_t albums, CoverLayout lay
     state->next_slot = 0;
     state->decode_memory = cursor;
     state->decode_size = (uint32_t)(end - cursor);
+    if (state->decode_size < sizeof(CoverGrid) + FULL_BYTES + 16) {
+        return NULL;
+    }
+    uint8_t *full = end - FULL_BYTES;
+    state->full = (uint16_t *)(full - (uintptr_t)full % sizeof(uint16_t));
     return state;
 }
 
