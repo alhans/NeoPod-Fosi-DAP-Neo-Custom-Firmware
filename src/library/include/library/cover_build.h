@@ -27,6 +27,8 @@ typedef struct CoverJob {
     uint32_t capacity;
     void *memory;
     uint32_t size;
+    void *listing;
+    uint32_t listing_size;
     CoverProgress progress;
 } CoverJob;
 

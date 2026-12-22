@@ -7,7 +7,7 @@
 
 enum {
 #if defined(ECHO_BOARD_NEO) || defined(ECHO_NEO_SIM)
-    COVER_FULL_SIZE = 150,
+    COVER_FULL_SIZE = 176,
 #else
     COVER_FULL_SIZE = 128,
 #endif

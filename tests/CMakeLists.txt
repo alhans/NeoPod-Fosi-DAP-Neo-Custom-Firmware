@@ -404,7 +404,7 @@ if(EXISTS ${ECHO_TOOLS_PYTHON})
     add_test(NAME neo_cover_fixture_up_to_date
         COMMAND ${ECHO_TOOLS_PYTHON} ${PROJECT_SOURCE_DIR}/tools/cover_fixture.py
             --output ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/small_covers_neo.bin
-            --full-size 150
+            --full-size 176
             --check
     )
     add_test(NAME tags_library_up_to_date

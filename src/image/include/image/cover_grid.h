@@ -5,7 +5,7 @@
 
 enum {
 #if defined(ECHO_BOARD_NEO) || defined(ECHO_NEO_SIM)
-    COVER_GRID_SIZE = 150,
+    COVER_GRID_SIZE = 176,
 #else
     COVER_GRID_SIZE = 128,
 #endif
